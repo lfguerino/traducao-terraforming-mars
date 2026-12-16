@@ -1,0 +1,8 @@
+# Saídas de build
+release/
+installer/build/
+__pycache__/
+# Arquivos do jogo (direitos da Asmodee/FryxGames) — gerados localmente
+backup/
+en/
+*.unity3d

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lfguerino.github.io/traducao-terraforming-mars/sitemap.xml
