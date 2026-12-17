@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- Consentimento (LGPD) — Google Consent Mode v2 -->
+<!-- Google Consent Mode v2: Analytics liberado por padrão; só fica negado para quem já tinha clicado em "Recusar" no aviso antigo -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 var __c=null;try{__c=localStorage.getItem('cookie-consent')}catch(e){}
-gtag('consent','default',{analytics_storage:__c==='granted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('consent','default',{analytics_storage:__c==='denied'?'denied':'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted'});
 </script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -248,28 +248,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 
 footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:.88rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
-footer a,.linkbtn{color:var(--teal2)}
-footer a:hover,.linkbtn:hover{text-decoration:underline}
-.linkbtn{background:none;border:0;cursor:pointer;font:inherit;padding:0}
+footer a{color:var(--teal2)}
+footer a:hover{text-decoration:underline}
 
-/* ---------- AVISO DE COOKIES ---------- */
-.cookie{position:fixed;right:20px;bottom:20px;z-index:60;width:min(340px,calc(100vw - 32px));
-  background:rgba(21,25,39,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border:1px solid rgba(118,226,207,.28);border-radius:18px;padding:16px 16px 14px;
-  box-shadow:0 18px 50px -12px rgba(0,0,0,.7);font-size:.88rem;color:var(--muted);
-  transform:translateY(24px) scale(.98);opacity:0;pointer-events:none;transition:opacity .5s,transform .5s cubic-bezier(.2,1.2,.4,1)}
-.cookie.show{opacity:1;transform:none;pointer-events:auto}
-.cookie .c-top{display:flex;gap:12px;align-items:flex-start}
-.cookie .c-ico{font-size:1.5rem;line-height:1;flex:none}
-.cookie b{color:var(--text)}
-.cookie a{color:var(--teal2);text-decoration:underline;text-underline-offset:2px}
-.cookie .c-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
-.cookie button{border:0;cursor:pointer;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.85rem;transition:transform .15s,background .2s}
-.cookie button:hover{transform:translateY(-1px)}
-.cookie .c-no{background:transparent;color:var(--muted);border:1px solid var(--line)}
-.cookie .c-no:hover{color:var(--text);background:rgba(255,255,255,.05)}
-.cookie .c-yes{background:linear-gradient(180deg,var(--teal2),var(--teal));color:#06231e}
-.cookie .c-x{position:absolute;top:8px;right:10px;background:none;padding:4px 6px;color:var(--muted);font-size:1rem;line-height:1}
 
 /* revelar ao rolar */
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -461,19 +442,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <footer>
   <div class="wrap">
-    <div>Tradução por <b>lfguerino</b> · <a href="https://github.com/lfguerino/traducao-terraforming-mars">GitHub</a> · <button class="linkbtn" id="c-pref">Cookies</button></div>
+    <div>Tradução por <b>lfguerino</b> · <a href="https://github.com/lfguerino/traducao-terraforming-mars">GitHub</a><br>Este site usa cookies do Google Analytics para medir visitas. <a href="https://policies.google.com/technologies/cookies?hl=pt-BR" target="_blank" rel="noopener">Saiba mais</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=pt-BR" target="_blank" rel="noopener">Como desativar</a></div>
     <div style="max-width:600px">Projeto de fã, não oficial e sem vínculo com a Asmodee, a FryxGames ou a Lucky Hammers. <i>Terraforming Mars</i> © FryxGames; versão digital © Asmodee Digital.</div>
   </div>
 </footer>
-
-<!-- Aviso de cookies (LGPD) -->
-<div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
-  <button class="c-x" id="c-x" aria-label="Fechar aviso">✕</button>
-  <div class="c-top"><span class="c-ico" aria-hidden="true">🍪</span>
-    <div><b>Cookies, terráqueo?</b><br>Usamos o Google Analytics só para contar visitas, de forma anônima. Nada de anúncios. <a href="https://policies.google.com/technologies/cookies?hl=pt-BR" target="_blank" rel="noopener">Saiba mais</a></div>
-  </div>
-  <div class="c-btns"><button class="c-no" id="c-no">Recusar</button><button class="c-yes" id="c-yes">Aceitar</button></div>
-</div>
 
 <script>
 const STATIC=location.search.includes('static');
@@ -504,20 +476,6 @@ document.querySelectorAll('.tm').forEach(c=>c.addEventListener('click',()=>{c.cl
 
 // cliques em download (evento para o GTM/GA4)
 document.querySelectorAll('[data-dl]').forEach(a=>a.addEventListener('click',()=>dataLayer.push({event:'clique_download',local_botao:a.dataset.dl})));
-
-// aviso de cookies (LGPD) — Consent Mode avançado
-(function(){
-  const box=document.getElementById('cookie');
-  const get=()=>{try{return localStorage.getItem('cookie-consent')}catch(e){return null}};
-  const set=v=>{try{localStorage.setItem('cookie-consent',v)}catch(e){}};
-  const hide=()=>box.classList.remove('show');
-  const decide=v=>{set(v);gtag('consent','update',{analytics_storage:v});dataLayer.push({event:'consent_'+v});hide()};
-  document.getElementById('c-yes').onclick=()=>decide('granted');
-  document.getElementById('c-no').onclick=()=>decide('denied');
-  document.getElementById('c-x').onclick=hide;
-  document.getElementById('c-pref').onclick=()=>box.classList.add('show');
-  if(!get()&&!STATIC)setTimeout(()=>box.classList.add('show'),2500);
-})();
 </script>
 </body>
 </html>
